@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Radar มอนสเตอร์</title>
+</head>
+<body>
+
+    <h1 style="color: red;">J.A.R.V.I.S. Monster Radar</h1>
+
+    <button onclick="loadMonsters()" style="background-color: black; color: white; padding: 10px;">
+        เริ่มสแกนเรดาร์
+    </button>
+
+
+    <div id="display-area" style="margin-top: 20px; font-size: 20px;"></div>
+    <script>
+
+    function loadMonsters() {
+
+        fetch('http://localhost:5000/api/monsters')
+            .then(response => response.json())
+            .then(data => {
+
+
+                let showText = "";
+                for (let i = 0; i < data.length; i++) {
+                    showText += "<p>" + data[i].name + " (HP: " + data[i].hp + ")</p>";
+                }
+
+                document.getElementById("display-area").innerHTML = showText;
+            });
+    }
+    </script>
+</body>
+</html>
